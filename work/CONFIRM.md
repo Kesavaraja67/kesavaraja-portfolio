@@ -2,7 +2,7 @@
 
 Only facts directly verified in `content-source/SKILLS.md`, section 6 of the prompt, or verified public repositories/live deployments appear on the site. Everything below cannot be invented and requires your input:
 
-1. **Portrait photo (`public/images/portrait.webp` or `.jpg`):** Needed for the About section portrait slot (currently built as a clean empty slot component).
+1. **Portrait photo (`public/images/portrait.jpg`):** Supplied by Kesavaraja and integrated into the About section.
 2. **Resume PDF (`public/resume.pdf`):** Needed so the `Resume` link in the navigation and footer downloads your actual one-page PDF.
 3. **Welito details:**
    - Welito website URL (if live; currently omitted with no link).
