@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/content/site";
 import { Z_INDEX } from "@/lib/constants";
 import { Nav } from "@/components/nav";
@@ -9,16 +9,25 @@ import { Footer } from "@/components/footer";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import "./globals.css";
 
-const geistSans = Geist({
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
+  weight: ["700", "800"],
   display: "swap",
-  variable: "--font-geist-sans",
+  variable: "--font-barlow-condensed",
 });
 
-const geistMono = Geist_Mono({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
-  variable: "--font-geist-mono",
+  variable: "--font-jakarta",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -72,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${barlowCondensed.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-[100dvh] bg-[var(--bg)] text-[var(--ink)] antialiased">

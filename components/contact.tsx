@@ -76,22 +76,22 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="bg-[var(--surface)] py-20 lg:py-28">
+    <section id="contact" className="surface-lines bg-[var(--surface)] py-20 lg:py-28">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-14 lg:px-10">
         <div className="lg:col-span-5">
-          <h2 className="max-w-md text-[clamp(1.875rem,3.2vw,2.75rem)] font-bold leading-[1.1] tracking-[-0.03em] text-[var(--ink)]">
+          <h2 className="font-display max-w-md text-[clamp(2.5rem,4.8vw,4.35rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-[var(--ink)]">
             {siteConfig.contact.heading}
           </h2>
           <p className="mt-4 max-w-[40ch] text-base leading-relaxed text-[var(--muted)]">
             {siteConfig.contact.subtext}
           </p>
 
-          <p className="mt-6 text-sm text-[var(--ink)]">{siteConfig.availability}</p>
+          <p className="mt-6 text-sm font-medium text-[var(--ink)]">{siteConfig.availability}</p>
 
-          <div className="mt-8 flex flex-col items-start gap-2 border-t border-[var(--border)] pt-6">
+          <div className="mt-8 flex flex-col items-start gap-2 border-t-[1.5px] border-[var(--border-strong)] pt-6">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex min-h-[44px] items-center text-base font-medium text-[var(--ink)] hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="inline-flex min-h-[44px] items-center text-base font-semibold text-[var(--ink)] underline decoration-[var(--accent)] underline-offset-4 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {siteConfig.email}
             </a>
@@ -100,19 +100,19 @@ export function Contact() {
                 href={siteConfig.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span>GitHub</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
               </a>
               <a
                 href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 <span>LinkedIn</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
+                <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -122,10 +122,12 @@ export function Contact() {
           {status === "success" ? (
             <div
               role="status"
-              className="rounded-[10px] border border-[var(--border)] bg-[var(--bg)] p-8"
+              className="rounded-[16px] border-[1.5px] border-[var(--border-strong)] bg-[var(--bg)] p-8"
             >
               <CheckCircle size={28} className="text-[var(--success)]" aria-hidden="true" />
-              <h3 className="mt-4 text-xl font-bold text-[var(--ink)]">Message received</h3>
+              <h3 className="font-display mt-4 text-3xl font-extrabold uppercase text-[var(--ink)]">
+                Message received
+              </h3>
               <p className="mt-2 max-w-[46ch] text-base text-[var(--muted)]">
                 Thanks for reaching out. Your project note has been sent to {siteConfig.email}.
               </p>
@@ -134,7 +136,7 @@ export function Contact() {
             <form
               noValidate
               onSubmit={handleSubmit}
-              className="space-y-5 rounded-[10px] border border-[var(--border)] bg-[var(--bg)] p-6 sm:p-8"
+              className="space-y-5 rounded-[16px] border-[1.5px] border-[var(--border-strong)] bg-[var(--bg)] p-6 sm:p-8"
             >
               {/* Honeypot field hidden from users and assistive tech */}
               <div className="sr-only" aria-hidden="true">
@@ -152,7 +154,7 @@ export function Contact() {
 
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="contact-name" className="text-sm font-medium text-[var(--ink)]">
+                  <label htmlFor="contact-name" className="text-sm font-semibold text-[var(--ink)]">
                     Name
                   </label>
                   <input
@@ -165,7 +167,7 @@ export function Contact() {
                     aria-describedby={errors.name ? "contact-name-error" : "contact-name-help"}
                     aria-invalid={Boolean(errors.name)}
                     placeholder="Your name"
-                    className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    className="min-h-[46px] w-full rounded-[10px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   />
                   <span id="contact-name-help" className="text-xs text-[var(--muted)]">
                     Your name or company name.
@@ -178,7 +180,10 @@ export function Contact() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="contact-email" className="text-sm font-medium text-[var(--ink)]">
+                  <label
+                    htmlFor="contact-email"
+                    className="text-sm font-semibold text-[var(--ink)]"
+                  >
                     Email
                   </label>
                   <input
@@ -191,7 +196,7 @@ export function Contact() {
                     aria-describedby={errors.email ? "contact-email-error" : "contact-email-help"}
                     aria-invalid={Boolean(errors.email)}
                     placeholder="you@company.com"
-                    className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                    className="min-h-[46px] w-full rounded-[10px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   />
                   <span id="contact-email-help" className="text-xs text-[var(--muted)]">
                     Where I should reply.
@@ -205,7 +210,7 @@ export function Contact() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="contact-need" className="text-sm font-medium text-[var(--ink)]">
+                <label htmlFor="contact-need" className="text-sm font-semibold text-[var(--ink)]">
                   What do you need
                 </label>
                 <select
@@ -215,7 +220,7 @@ export function Contact() {
                   onChange={(e) => setNeed(e.target.value as ProjectNeed)}
                   aria-describedby={errors.need ? "contact-need-error" : "contact-need-help"}
                   aria-invalid={Boolean(errors.need)}
-                  className="min-h-[44px] w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="min-h-[46px] w-full rounded-[10px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
                   {PROJECT_NEED_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -234,7 +239,10 @@ export function Contact() {
               </div>
 
               <div className="flex flex-col gap-2">
-                <label htmlFor="contact-message" className="text-sm font-medium text-[var(--ink)]">
+                <label
+                  htmlFor="contact-message"
+                  className="text-sm font-semibold text-[var(--ink)]"
+                >
                   Message
                 </label>
                 <textarea
@@ -249,7 +257,7 @@ export function Contact() {
                   }
                   aria-invalid={Boolean(errors.message)}
                   placeholder="Share what you want built, key features, or any live links."
-                  className="w-full rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                  className="w-full rounded-[10px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 />
                 <span id="contact-message-help" className="text-xs text-[var(--muted)]">
                   A short summary is enough to start.
@@ -264,7 +272,7 @@ export function Contact() {
               {status === "error" && serverError && (
                 <div
                   role="alert"
-                  className="flex flex-col gap-2 rounded-[10px] border border-[var(--error)] bg-[var(--surface)] p-4 text-sm text-[var(--ink)]"
+                  className="flex flex-col gap-2 rounded-[10px] border-[1.5px] border-[var(--error)] bg-[var(--surface)] p-4 text-sm text-[var(--ink)]"
                 >
                   <div className="flex items-center gap-2 font-medium text-[var(--error)]">
                     <WarningCircle size={18} aria-hidden="true" />
@@ -276,7 +284,7 @@ export function Contact() {
                       href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
                         `Project inquiry (${need})`
                       )}`}
-                      className="font-medium text-[var(--accent)] underline"
+                      className="font-semibold text-[var(--accent)] underline"
                     >
                       Email {siteConfig.email}
                     </a>

@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "./use-reduced-motion";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function Reveal({
   children,
@@ -22,23 +18,42 @@ export function Reveal({
   useEffect(() => {
     if (reducedMotion || !ref.current) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(ref.current, {
-        y: 18,
-        duration: 0.65,
-        delay,
-        ease: "power3.out",
-        immediateRender: false,
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top 88%",
-          once: true,
-        },
-      });
-    }, ref);
+    let cancelled = false;
+    let revert: (() => void) | undefined;
 
-    return () => ctx.revert();
+    const timer = window.setTimeout(async () => {
+      if (!ref.current) return;
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled || !ref.current) return;
+
+      gsap.registerPlugin(ScrollTrigger);
+      const ctx = gsap.context(() => {
+        gsap.from(ref.current, {
+          y: 18,
+          duration: 0.65,
+          delay,
+          ease: "power3.out",
+          immediateRender: false,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      }, ref);
+
+      revert = () => ctx.revert();
+    }, 100);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      revert?.();
+    };
   }, [delay, reducedMotion]);
 
   return (

@@ -85,39 +85,53 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
     <>
       <header
         style={{ zIndex: Z_INDEX.header }}
-        className="fixed inset-x-0 top-0 h-[68px] border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md"
+        className="fixed inset-x-0 top-0 h-[72px] border-b-[1.5px] border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-md"
       >
-        <div className="mx-auto flex h-full max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          <Link
-            href="/"
-            className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[10px] pr-2 text-sm font-semibold tracking-tight text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
-          >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-semibold tracking-tighter text-[var(--ink)]"
-            >
-              {siteConfig.monogram}
-            </span>
-            <span>{siteConfig.name}</span>
-          </Link>
-
-          <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
+        <div className="mx-auto grid h-full max-w-[1400px] grid-cols-2 items-center gap-4 px-4 sm:px-6 lg:grid-cols-3 lg:px-10">
+          <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
             {siteConfig.navLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--muted)] cta-ease hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
+                className="group relative inline-flex h-10 items-center overflow-hidden text-sm font-semibold tracking-wide text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
               >
-                {item.label}
+                <span className="inline-flex h-5 flex-col overflow-hidden">
+                  <span className="block h-5 leading-5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 motion-reduce:group-hover:translate-y-0">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="block h-5 leading-5 text-[var(--accent)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 motion-reduce:hidden"
+                  >
+                    {item.label}
+                  </span>
+                </span>
               </Link>
             ))}
           </nav>
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="flex items-center lg:justify-center">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[10px] text-base font-bold text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-semibold tracking-tighter text-[var(--ink)]"
+              >
+                {siteConfig.monogram}
+              </span>
+              <span className="font-display text-2xl font-extrabold uppercase tracking-[-0.02em]">
+                {siteConfig.name}
+              </span>
+            </Link>
+          </div>
+
+          <div className="hidden lg:flex items-center justify-end gap-3">
             <Link
               href={resumeHref}
               download={resumeDownload ? true : undefined}
-              className="inline-flex min-h-[44px] items-center px-3 text-sm font-medium text-[var(--muted)] cta-ease hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
+              className="inline-flex min-h-[44px] items-center px-3 text-sm font-semibold text-[var(--muted)] cta-ease hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] whitespace-nowrap"
             >
               {siteConfig.resumeLabel}
             </Link>
@@ -125,7 +139,7 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
             <ActionButton href="/#contact" label={siteConfig.ctaPrimary} />
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center justify-end gap-2 lg:hidden">
             <ThemeToggle />
             <button
               ref={toggleButtonRef}
@@ -134,7 +148,7 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
               aria-controls="mobile-nav-overlay"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] cta-ease focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] cta-ease focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <span
                 aria-hidden="true"
@@ -161,7 +175,7 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
           aria-modal="true"
           aria-label="Mobile navigation"
           style={{ zIndex: Z_INDEX.mobileMenu }}
-          className="fixed inset-0 flex flex-col justify-between bg-[var(--bg)] px-6 py-6 lg:hidden"
+          className="surface-lines fixed inset-0 flex flex-col justify-between bg-[var(--bg)] px-6 py-6 lg:hidden"
         >
           <div className="flex items-center justify-between">
             <Link
@@ -169,30 +183,32 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
               onClick={closeMenu}
               className="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--ink)]"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-semibold">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] font-mono text-xs font-semibold">
                 {siteConfig.monogram}
               </span>
-              <span>{siteConfig.name}</span>
+              <span className="font-display text-2xl font-extrabold uppercase tracking-[-0.02em]">
+                {siteConfig.name}
+              </span>
             </Link>
             <button
               type="button"
               aria-label="Close navigation menu"
               onClick={closeMenu}
-              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               <span aria-hidden="true" className="absolute h-[1.5px] w-5 rotate-45 bg-current" />
               <span aria-hidden="true" className="absolute h-[1.5px] w-5 -rotate-45 bg-current" />
             </button>
           </div>
 
-          <nav aria-label="Mobile primary" className="flex flex-col gap-3 py-8">
+          <nav aria-label="Mobile primary" className="flex flex-col gap-2 py-8">
             {siteConfig.navLinks.map((item, idx) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={closeMenu}
                 style={{ transitionDelay: `${idx * 45}ms` }}
-                className="inline-flex min-h-[48px] items-center text-3xl font-bold tracking-tight text-[var(--ink)] transition-opacity duration-300 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                className="font-display inline-flex min-h-[54px] items-center text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--ink)] transition-colors duration-200 hover:text-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 {item.label}
               </Link>
@@ -201,13 +217,13 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
               href={resumeHref}
               download={resumeDownload ? true : undefined}
               onClick={closeMenu}
-              className="inline-flex min-h-[48px] items-center text-2xl font-semibold tracking-tight text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              className="font-display inline-flex min-h-[48px] items-center text-3xl font-bold uppercase tracking-[-0.02em] text-[var(--muted)] hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
             >
               {siteConfig.resumeLabel}
             </Link>
           </nav>
 
-          <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-6">
+          <div className="flex flex-col gap-4 border-t-[1.5px] border-[var(--border)] pt-6">
             <ActionButton
               href="/#contact"
               label={siteConfig.ctaPrimary}
