@@ -1,0 +1,11 @@
+node_modules
+.next
+skills
+tools
+reference
+content-source
+work
+playwright-report
+test-results
+public
+package-lock.json
