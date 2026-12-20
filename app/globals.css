@@ -4,27 +4,53 @@
 @source "../lib";
 
 :root {
-  --bg: #eceef0;
-  --surface: #f8f9fa;
-  --surface-tint: #dfe3e8;
+  /* Light Mode: Swiss Split-Complementary Print Palette (60-30-10) */
+  --bg: #f3f2ee;
+  --surface: #ffffff;
+  --surface-tint: #e4e8ee;
   --ink: #0e1116;
-  --muted: #4a5360;
-  --border: #cbd2da;
+  --muted: #434b56;
+  --border: #c6ccd4;
   --border-strong: #0e1116;
-  --accent: #b8293d;
-  --accent-hover: #9e2133;
+  --accent: #a92335;
+  --accent-hover: #8e1c2b;
   --accent-ink: #ffffff;
   --error: #b91c1c;
   --success: #15803d;
-  --shadow-tint: rgba(14, 17, 22, 0.08);
-  --header-bg: rgba(236, 238, 240, 0.88);
-  --stripe-ink: rgba(14, 17, 22, 0.032);
-  --watermark: #7e8794;
+  --shadow-tint: rgba(14, 17, 22, 0.12);
+  --header-bg: rgba(243, 242, 238, 0.9);
+  --stripe-ink: rgba(14, 17, 22, 0.04);
+  --watermark: #626e82;
+
+  /* Solid Color-Theory Section Bands & Structural Plates */
+  --hero-mat: #0e1116;
+  --band-primary: #163c73;
+  --band-primary-ink: #ffffff;
+  --band-primary-muted: #c8d9f2;
+  --band-primary-accent: #f4c44e;
+  --marquee-bg: #0f2c56;
+  --marquee-ink: #dbe7fa;
+  --work-a: #ffffff;
+  --work-b: #e2eaf6;
+  --work-b-accent: #163c73;
+  --slice-1: #dce7f8;
+  --slice-2: #f2e4bc;
+  --slice-3: #d4ede7;
+  --band-about: #e3eeeb;
+  --portrait-mat: #163c73;
+  --band-contact: #f3e6c4;
+  --band-footer: #111620;
+  --band-footer-ink: #f3f4f6;
+  --band-footer-muted: #a6b0bf;
+  --band-footer-border: #2a3446;
+  --band-footer-watermark: #626e82;
+  --plate-shadow: #0e1116;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    /* Dark Mode: Preserved Cool Deep Slate Hierarchy */
     --bg: #0c0f14;
     --surface: #141921;
     --surface-tint: #1c232e;
@@ -38,9 +64,33 @@
     --error: #f87171;
     --success: #4ade80;
     --shadow-tint: rgba(0, 0, 0, 0.45);
-    --header-bg: rgba(12, 15, 20, 0.88);
+    --header-bg: rgba(12, 15, 20, 0.9);
     --stripe-ink: rgba(238, 241, 244, 0.035);
     --watermark: #5c6675;
+
+    /* Structural dark slate equivalents (no bright colors in dark mode) */
+    --hero-mat: #2c3747;
+    --band-primary: #111722;
+    --band-primary-ink: #eef1f4;
+    --band-primary-muted: #98a2b0;
+    --band-primary-accent: #e86a7b;
+    --marquee-bg: #141921;
+    --marquee-ink: #98a2b0;
+    --work-a: #141921;
+    --work-b: #1b222e;
+    --work-b-accent: #e86a7b;
+    --slice-1: #151b25;
+    --slice-2: #19202b;
+    --slice-3: #141c24;
+    --band-about: #10151d;
+    --portrait-mat: #1c232e;
+    --band-contact: #141921;
+    --band-footer: #0a0d12;
+    --band-footer-ink: #eef1f4;
+    --band-footer-muted: #98a2b0;
+    --band-footer-border: #283241;
+    --band-footer-watermark: #5e6877;
+    --plate-shadow: #2c3747;
     color-scheme: dark;
   }
 }
@@ -59,9 +109,32 @@
   --error: #f87171;
   --success: #4ade80;
   --shadow-tint: rgba(0, 0, 0, 0.45);
-  --header-bg: rgba(12, 15, 20, 0.88);
+  --header-bg: rgba(12, 15, 20, 0.9);
   --stripe-ink: rgba(238, 241, 244, 0.035);
   --watermark: #5c6675;
+
+  --hero-mat: #2c3747;
+  --band-primary: #111722;
+  --band-primary-ink: #eef1f4;
+  --band-primary-muted: #98a2b0;
+  --band-primary-accent: #e86a7b;
+  --marquee-bg: #141921;
+  --marquee-ink: #98a2b0;
+  --work-a: #141921;
+  --work-b: #1b222e;
+  --work-b-accent: #e86a7b;
+  --slice-1: #151b25;
+  --slice-2: #19202b;
+  --slice-3: #141c24;
+  --band-about: #10151d;
+  --portrait-mat: #1c232e;
+  --band-contact: #141921;
+  --band-footer: #0a0d12;
+  --band-footer-ink: #eef1f4;
+  --band-footer-muted: #98a2b0;
+  --band-footer-border: #283241;
+  --band-footer-watermark: #5e6877;
+  --plate-shadow: #2c3747;
   color-scheme: dark;
 }
 
@@ -101,7 +174,9 @@ section[id] {
     transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Subtle diagonal architectural surface lines (inspired by studio print stocks) */
@@ -119,9 +194,33 @@ section[id] {
 .grain-overlay {
   background-image: radial-gradient(rgba(128, 128, 128, 0.14) 1px, transparent 0);
   background-size: 20px 20px;
-  opacity: 0.16;
+  opacity: 0.14;
 }
 
+/* Pure CSS scroll-linked header reading progress line */
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    display: block;
+    transform-origin: 0% 50%;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Hero entrance and interactive swap animations */
 @keyframes hero-mask-up {
   from {
     transform: translate3d(0, 102%, 0);
@@ -142,6 +241,108 @@ section[id] {
   }
 }
 
+@keyframes hero-card-settle {
+  from {
+    opacity: 0.92;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes preview-swap {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(1.03);
+    clip-path: inset(0 0 12% 0 round 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0% 0 round 10px);
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes deliverable-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-parallax-copy {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, -56px, 0);
+    opacity: 0.32;
+  }
+}
+
+@keyframes hero-parallax-card {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -28px, 0) scale(0.955);
+  }
+}
+
+@keyframes footer-rise {
+  from {
+    transform: translate3d(0, 42%, 0) scale(0.94);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slice-content-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panel-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 .hero-line-1 {
   animation: hero-mask-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -156,6 +357,50 @@ section[id] {
 
 .hero-fade-cta {
   animation: hero-fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.hero-card-in {
+  animation: hero-card-settle 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.hero-preview-swap {
+  animation: preview-swap 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-sheen {
+  animation: sheen-sweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.deliverable-in {
+  animation: deliverable-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero-scroll-copy {
+    animation: hero-parallax-copy linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 680px;
+  }
+
+  .hero-scroll-card {
+    animation: hero-parallax-card linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 680px;
+  }
+
+  .footer-wordmark-rise {
+    animation: footer-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+}
+
+.slice-content-in {
+  animation: slice-content-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-pop-in {
+  animation: panel-pop-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes marquee-scroll {
@@ -185,8 +430,22 @@ section[id] {
   .hero-line-1,
   .hero-line-2,
   .hero-fade-sub,
-  .hero-fade-cta {
+  .hero-fade-cta,
+  .hero-card-in,
+  .hero-preview-swap,
+  .hero-sheen,
+  .hero-scroll-copy,
+  .hero-scroll-card,
+  .footer-wordmark-rise,
+  .deliverable-in,
+  .slice-content-in,
+  .panel-pop-in,
+  .scroll-progress-bar {
     animation: none;
+  }
+
+  .scroll-progress-bar {
+    display: none;
   }
 
   .marquee-track {

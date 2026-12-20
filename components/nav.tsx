@@ -165,6 +165,10 @@ export function Nav({ resumeHref, resumeDownload = false }: NavProps) {
             </button>
           </div>
         </div>
+        <div
+          aria-hidden="true"
+          className="scroll-progress-bar pointer-events-none absolute inset-x-0 bottom-[-1.5px] h-[2px] bg-[var(--accent)]"
+        />
       </header>
 
       {menuOpen && (

@@ -5,6 +5,13 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Minus, Plus } from "@phosphor-icons/react";
 import { servicesContent } from "@/content/services";
 import { siteConfig } from "@/content/site";
+import { Reveal } from "@/components/motion/reveal";
+
+const SLICE_BG_VARS = [
+  "bg-[var(--slice-1)]",
+  "bg-[var(--slice-2)]",
+  "bg-[var(--slice-3)]",
+] as const;
 
 export function Services() {
   const [activeId, setActiveId] = useState<string>(servicesContent.items[0]?.id ?? "websites");
@@ -12,25 +19,28 @@ export function Services() {
   return (
     <section
       id="services"
-      className="border-b-[1.5px] border-[var(--border)] bg-[var(--surface)] py-20 lg:py-28"
+      className="border-b-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
-        <h2 className="font-display max-w-3xl text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-[var(--ink)]">
-          {servicesContent.heading}
-        </h2>
+        <Reveal>
+          <h2 className="font-display max-w-3xl text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-[var(--ink)]">
+            {servicesContent.heading}
+          </h2>
+        </Reveal>
 
         {/* Desktop horizontal accordion slices */}
-        <div className="mt-10 hidden lg:flex lg:min-h-[380px] lg:gap-3">
-          {servicesContent.items.map((service) => {
+        <Reveal delay={0.06} className="mt-10 hidden lg:flex lg:min-h-[390px] lg:gap-3.5">
+          {servicesContent.items.map((service, idx) => {
             const active = activeId === service.id;
+            const bgVar = SLICE_BG_VARS[idx % SLICE_BG_VARS.length] ?? SLICE_BG_VARS[0];
             return (
               <div
                 key={service.id}
                 onMouseEnter={() => setActiveId(service.id)}
-                className={`surface-lines relative flex flex-col justify-between rounded-[16px] border-[1.5px] p-7 transition-[flex-grow,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`surface-lines relative flex flex-col justify-between rounded-[16px] border-[1.5px] p-7 transition-[flex-grow,transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${bgVar} ${
                   active
-                    ? "flex-[2.4] border-[var(--accent)] bg-[var(--surface-tint)]"
-                    : "flex-1 border-[var(--border-strong)] bg-[var(--bg)]"
+                    ? "flex-[2.4] border-[var(--border-strong)] shadow-[7px_7px_0_var(--plate-shadow)]"
+                    : "flex-1 border-[var(--border-strong)] hover:-translate-y-0.5"
                 }`}
               >
                 <div className="flex items-start justify-between gap-4">
@@ -47,9 +57,9 @@ export function Services() {
                   </button>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] ${
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
+                        ? "rotate-180 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
                         : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)]"
                     }`}
                   >
@@ -58,15 +68,22 @@ export function Services() {
                 </div>
 
                 <div className="mt-6">
-                  <p className="max-w-[44ch] text-base leading-relaxed text-[var(--muted)]">
+                  <p className="max-w-[44ch] text-base leading-relaxed text-[var(--ink)] opacity-85">
                     {service.summary}
                   </p>
 
                   {active && (
-                    <div className="mt-5 space-y-4 border-t border-[var(--border)] pt-4">
+                    <div
+                      key={`${service.id}-active`}
+                      className="slice-content-in mt-5 space-y-4 border-t-[1.5px] border-[var(--border-strong)]/25 pt-4"
+                    >
                       <ul className="space-y-2">
-                        {service.deliverables.map((line) => (
-                          <li key={line} className="text-sm font-medium text-[var(--ink)]">
+                        {service.deliverables.map((line, lineIdx) => (
+                          <li
+                            key={line}
+                            style={{ animationDelay: `${lineIdx * 65}ms` }}
+                            className="deliverable-in text-sm font-medium text-[var(--ink)]"
+                          >
                             + {line}
                           </li>
                         ))}
@@ -75,10 +92,15 @@ export function Services() {
                         <p className="font-mono text-xs text-[var(--muted)]">{service.stackNote}</p>
                         <Link
                           href="/#contact"
-                          className="inline-flex min-h-[38px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline whitespace-nowrap"
+                          className="group inline-flex min-h-[38px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline whitespace-nowrap"
                         >
                           <span>{siteConfig.ctaPrimary}</span>
-                          <ArrowUpRight size={15} weight="bold" aria-hidden="true" />
+                          <ArrowUpRight
+                            size={15}
+                            weight="bold"
+                            aria-hidden="true"
+                            className="cta-ease group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          />
                         </Link>
                       </div>
                     </div>
@@ -93,19 +115,20 @@ export function Services() {
               </div>
             );
           })}
-        </div>
+        </Reveal>
 
         {/* Mobile / tablet tap-to-expand vertical stack */}
         <div className="mt-8 space-y-3 lg:hidden">
-          {servicesContent.items.map((service) => {
+          {servicesContent.items.map((service, idx) => {
             const active = activeId === service.id;
+            const bgVar = SLICE_BG_VARS[idx % SLICE_BG_VARS.length] ?? SLICE_BG_VARS[0];
             return (
               <div
                 key={service.id}
-                className={`surface-lines rounded-[16px] border-[1.5px] p-5 cta-ease ${
+                className={`surface-lines rounded-[16px] border-[1.5px] p-5 cta-ease ${bgVar} ${
                   active
-                    ? "border-[var(--accent)] bg-[var(--surface-tint)]"
-                    : "border-[var(--border-strong)] bg-[var(--bg)]"
+                    ? "border-[var(--border-strong)] shadow-[5px_5px_0_var(--plate-shadow)]"
+                    : "border-[var(--border-strong)]"
                 }`}
               >
                 <button
@@ -119,9 +142,9 @@ export function Services() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] ${
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       active
-                        ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
+                        ? "rotate-180 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]"
                         : "border-[var(--border-strong)] bg-[var(--surface)] text-[var(--ink)]"
                     }`}
                   >
@@ -130,13 +153,17 @@ export function Services() {
                 </button>
 
                 {active && (
-                  <div className="mt-4 space-y-3 border-t border-[var(--border)] pt-4">
-                    <p className="text-base leading-relaxed text-[var(--muted)]">
+                  <div className="slice-content-in mt-4 space-y-3 border-t-[1.5px] border-[var(--border-strong)]/25 pt-4">
+                    <p className="text-base leading-relaxed text-[var(--ink)] opacity-85">
                       {service.summary}
                     </p>
                     <ul className="space-y-1.5">
-                      {service.deliverables.map((line) => (
-                        <li key={line} className="text-sm font-medium text-[var(--ink)]">
+                      {service.deliverables.map((line, lineIdx) => (
+                        <li
+                          key={line}
+                          style={{ animationDelay: `${lineIdx * 60}ms` }}
+                          className="deliverable-in text-sm font-medium text-[var(--ink)]"
+                        >
                           + {line}
                         </li>
                       ))}
@@ -149,7 +176,10 @@ export function Services() {
           })}
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-[var(--border)] pt-8 md:flex-row md:items-center md:justify-between">
+        <Reveal
+          delay={0.08}
+          className="mt-10 flex flex-col gap-6 border-t-[1.5px] border-[var(--border)] pt-8 md:flex-row md:items-center md:justify-between"
+        >
           <p className="max-w-[54ch] text-base leading-relaxed text-[var(--muted)]">
             {servicesContent.welitoNote}
           </p>
@@ -167,7 +197,7 @@ export function Services() {
               </span>
             ))}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

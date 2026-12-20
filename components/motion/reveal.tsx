@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "./use-reduced-motion";
 
 export function Reveal({
@@ -14,50 +14,38 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     if (reducedMotion || !ref.current) return;
 
-    let cancelled = false;
-    let revert: (() => void) | undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -16px 0px" }
+    );
 
-    const timer = window.setTimeout(async () => {
-      if (!ref.current) return;
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
-        import("gsap"),
-        import("gsap/ScrollTrigger"),
-      ]);
-      if (cancelled || !ref.current) return;
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [reducedMotion]);
 
-      gsap.registerPlugin(ScrollTrigger);
-      const ctx = gsap.context(() => {
-        gsap.from(ref.current, {
-          y: 18,
-          duration: 0.65,
-          delay,
-          ease: "power3.out",
-          immediateRender: false,
-          clearProps: "transform",
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 88%",
-            once: true,
-          },
-        });
-      }, ref);
-
-      revert = () => ctx.revert();
-    }, 100);
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(timer);
-      revert?.();
-    };
-  }, [delay, reducedMotion]);
+  const style: React.CSSProperties | undefined =
+    reducedMotion || delay === 0 ? undefined : { transitionDelay: `${Math.round(delay * 1000)}ms` };
 
   return (
-    <div ref={ref} className={className}>
+    <div
+      ref={ref}
+      style={style}
+      className={`transition-[transform,opacity] duration-[780ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none motion-reduce:transform-none motion-reduce:opacity-100 ${
+        reducedMotion || shown
+          ? "translate-y-0 scale-100 opacity-100"
+          : "translate-y-8 scale-[0.985] opacity-15"
+      } ${className}`}
+    >
       {children}
     </div>
   );

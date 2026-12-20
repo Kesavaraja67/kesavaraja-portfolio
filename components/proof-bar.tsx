@@ -21,7 +21,7 @@ function LogoRow({ duplicate = false }: { duplicate?: boolean }) {
         <div
           key={`${duplicate ? "dup" : "main"}-${item.name}`}
           title={item.name}
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--muted)] cta-ease hover:text-[var(--ink)]"
+          className="flex h-10 w-10 shrink-0 items-center justify-center text-[var(--marquee-ink)] cta-ease hover:text-white"
         >
           <svg
             role={duplicate ? undefined : "img"}
@@ -86,8 +86,11 @@ export function ProofBar() {
   }, [reducedMotion]);
 
   return (
-    <section aria-label="Core technology stack and positioning" className="bg-[var(--bg)]">
-      <div className="overflow-hidden border-y-[1.5px] border-[var(--border-strong)] bg-[var(--surface)] py-5">
+    <section
+      aria-label="Core technology stack and positioning"
+      className="bg-[var(--band-primary)]"
+    >
+      <div className="overflow-hidden border-y-[1.5px] border-[var(--border-strong)] bg-[var(--marquee-bg)] py-5">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10">
           <div className="marquee-track items-center gap-y-4">
             <LogoRow />
@@ -96,11 +99,11 @@ export function ProofBar() {
         </div>
       </div>
 
-      <div className="border-b-[1.5px] border-[var(--border)] py-20 lg:py-28">
+      <div className="surface-lines border-b-[1.5px] border-[var(--border-strong)] py-20 lg:py-28">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10">
           <p
             ref={statementRef}
-            className="font-display text-center text-[clamp(2rem,4.3vw,3.95rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--ink)]"
+            className="font-display text-center text-[clamp(2rem,4.3vw,3.95rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--band-primary-ink)]"
           >
             {MANIFESTO_WORDS.map((word, index) => (
               <span key={`${word}-${index}`} className="manifesto-word inline-block mr-[0.26em]">

@@ -190,17 +190,22 @@ test.describe("Portfolio QA suite", () => {
       page.locator('#contact [role="alert"] a[href^="mailto:krkesavaraja67@gmail.com"]')
     ).toBeVisible();
 
-    // Valid submission shows confirmation card
+    // Valid submission shows confirmation card with option to send another message
     await page.unroute("**/api/contact");
     await page.route("**/api/contact", async (route) => {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
-        body: JSON.stringify({ ok: true }),
+        body: JSON.stringify({ ok: true, remaining: 2, limit: 3 }),
       });
     });
     await page.getByRole("button", { name: "Start a project" }).click();
     await expect(page.getByText("Message received")).toBeVisible();
+    await expect(page.getByText("2 of 3 messages remaining this minute.")).toBeVisible();
+
+    await page.getByRole("button", { name: "Send another message" }).click();
+    await expect(page.locator("#contact-message")).toBeVisible();
+    await expect(page.locator("#contact-message")).toHaveValue("");
 
     // Honeypot API rejection returns 200 silent accept without sending
     const honeypotRes = await request.post("/api/contact", {
@@ -215,6 +220,29 @@ test.describe("Portfolio QA suite", () => {
     expect(honeypotRes.status()).toBe(200);
     const honeypotJson = (await honeypotRes.json()) as { ok: boolean };
     expect(honeypotJson.ok).toBe(true);
+
+    // Rate limiter allows 3 requests per minute per IP, blocks 4th with 429
+    const testIp = "203.0.113.42";
+    const samplePayload = {
+      name: "Rate Tester",
+      email: "rate@example.com",
+      need: "Website",
+      message: "Checking the three messages per minute rate limit.",
+    };
+    for (let i = 0; i < 3; i++) {
+      const r = await request.post("/api/contact", {
+        data: samplePayload,
+        headers: { "x-forwarded-for": testIp },
+      });
+      expect(r.status()).not.toBe(429);
+      expect(r.headers()["x-ratelimit-limit"]).toBe("3");
+    }
+    const blocked = await request.post("/api/contact", {
+      data: samplePayload,
+      headers: { "x-forwarded-for": testIp },
+    });
+    expect(blocked.status()).toBe(429);
+    expect(blocked.headers()["retry-after"]).toBeTruthy();
   });
 
   test("reduced motion disables marquee animation, pinning, and manifesto opacity hiding", async ({

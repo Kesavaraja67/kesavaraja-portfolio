@@ -118,6 +118,7 @@ export const projects: ProjectItem[] = [
     desktopImage: "/images/projects/ratelimiter-desktop.png",
     mobileImage: "/images/projects/ratelimiter-mobile.png",
     imageAlt: "API Rate Limiter developer interface showing API key and docs entry",
+    liveUrl: "https://ratelimiterui.pages.dev",
     githubUrl: "https://github.com/Kesavaraja67/ratelimiter",
     hasCaseStudy: false,
   },

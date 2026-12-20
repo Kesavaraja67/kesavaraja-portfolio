@@ -44,15 +44,27 @@ export async function POST(request: NextRequest) {
 
   const ip = getClientIp(request);
   const limit = checkRateLimit(ip);
+  const rateHeaders = {
+    "X-RateLimit-Limit": String(limit.limit),
+    "X-RateLimit-Remaining": String(limit.remaining),
+  };
+
   if (!limit.allowed) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Too many requests. Please wait a few minutes or email directly.",
+        code: "RATE_LIMITED",
+        remaining: 0,
+        limit: limit.limit,
+        retryAfterSeconds: limit.retryAfterSeconds,
+        error: `Rate limit reached (${limit.limit} messages per minute). Please wait ${limit.retryAfterSeconds}s or email directly.`,
       },
       {
         status: 429,
-        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+        headers: {
+          ...rateHeaders,
+          "Retry-After": String(limit.retryAfterSeconds),
+        },
       }
     );
   }
@@ -66,9 +78,11 @@ export async function POST(request: NextRequest) {
       {
         ok: false,
         code: "EMAIL_UNCONFIGURED",
+        remaining: limit.remaining,
+        limit: limit.limit,
         error: "Email delivery is not configured right now. Please email directly.",
       },
-      { status: 503 }
+      { status: 503, headers: rateHeaders }
     );
   }
 
@@ -91,26 +105,41 @@ export async function POST(request: NextRequest) {
     });
 
     const result = await Promise.race([sendPromise, timeoutPromise]);
-    if (result.error) {
+    if (result.error || !result.data?.id) {
+      console.error("[contact] Email provider rejected send:", {
+        name: result.error?.name ?? "UnknownError",
+        message: result.error?.message ?? "No message id returned by Resend",
+      });
       return NextResponse.json(
         {
           ok: false,
           code: "EMAIL_FAILED",
+          remaining: limit.remaining,
+          limit: limit.limit,
           error: "Could not send your message right now. Please email directly.",
         },
-        { status: 503 }
+        { status: 503, headers: rateHeaders }
       );
     }
 
-    return NextResponse.json({ ok: true }, { status: 200 });
-  } catch {
+    return NextResponse.json(
+      { ok: true, remaining: limit.remaining, limit: limit.limit },
+      { status: 200, headers: rateHeaders }
+    );
+  } catch (err) {
+    console.error(
+      "[contact] Email send exception:",
+      err instanceof Error ? err.message : "unknown"
+    );
     return NextResponse.json(
       {
         ok: false,
         code: "EMAIL_FAILED",
+        remaining: limit.remaining,
+        limit: limit.limit,
         error: "Could not send your message right now. Please email directly.",
       },
-      { status: 503 }
+      { status: 503, headers: rateHeaders }
     );
   }
 }

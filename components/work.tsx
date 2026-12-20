@@ -44,7 +44,9 @@ export function Work() {
               invalidateOnRefresh: true,
             });
             gsap.to(card, {
-              scale: 0.94,
+              scale: 0.93,
+              y: -14,
+              rotate: i % 2 === 0 ? -0.8 : 0.8,
               ease: "none",
               scrollTrigger: {
                 trigger: cards[i + 1],
@@ -122,8 +124,8 @@ export function Work() {
                 className="stack-card relative lg:flex lg:min-h-[88dvh] lg:items-center lg:py-8"
               >
                 <article
-                  className={`group relative grid w-full grid-cols-1 items-center gap-8 overflow-hidden rounded-[16px] border-[1.5px] border-[var(--border-strong)] p-5 shadow-[0_18px_48px_var(--shadow-tint)] sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 ${
-                    isTinted ? "bg-[var(--surface-tint)]" : "bg-[var(--surface)]"
+                  className={`group relative grid w-full grid-cols-1 items-center gap-8 overflow-hidden rounded-[16px] border-[1.5px] border-[var(--border-strong)] p-5 shadow-[8px_8px_0_var(--plate-shadow)] sm:p-8 lg:grid-cols-12 lg:gap-10 lg:p-10 ${
+                    isTinted ? "bg-[var(--work-b)]" : "bg-[var(--work-a)]"
                   }`}
                 >
                   <div
@@ -133,7 +135,11 @@ export function Work() {
                   />
                   <div className="flex flex-col justify-between lg:col-span-5">
                     <div>
-                      <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--accent)]">
+                      <p
+                        className={`font-mono text-xs font-semibold uppercase tracking-wider ${
+                          isTinted ? "text-[var(--work-b-accent)]" : "text-[var(--accent)]"
+                        }`}
+                      >
                         {project.kind}
                       </p>
                       <h3 className="font-display mt-2 text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.02em] text-[var(--ink)] sm:text-5xl">
