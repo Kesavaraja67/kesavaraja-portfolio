@@ -22,61 +22,32 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
   {
-    slug: "ppr",
-    title: "PPR Fruits & Vegetables",
-    kind: "Client project",
+    slug: "telex",
+    title: "Telex",
+    kind: "Product",
     blurb:
-      "A live ordering app for a local fruit and vegetable store, with minimum-order subtotal, admin translation and an on-leave banner.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "PWA"],
-    desktopImage: "/images/projects/ppr-desktop.png",
-    mobileImage: "/images/projects/ppr-mobile.png",
-    imageAlt: "PPR Fruits and Vegetables live storefront showing produce catalog and cart",
-    liveUrl: "https://www.pprfruitsandvegetables.shop",
-    githubUrl: "https://github.com/Kesavaraja67/ppr",
+      "Finds breaking dependency changes, patches the exact call sites and opens human-reviewed pull requests. Never auto-merges. 294 passing tests.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "Three.js"],
+    desktopImage: "/images/projects/telex-desktop.png",
+    mobileImage: "/images/projects/telex-mobile.png",
+    imageAlt: "Telex live web interface displaying autonomous dependency healing overview",
+    liveUrl: "https://telex-web.vercel.app",
+    githubUrl: "https://github.com/Kesavaraja67/telex",
     hasCaseStudy: true,
     caseStudy: {
       summary:
-        "A production e-commerce progressive web app built for PPR Fruits & Vegetables, a local produce store in Coimbatore, Tamil Nadu.",
+        "A self-healing dependency bot and interactive 3D repository atlas that detects breaking package releases and verifies minimal patches in CI sandboxes.",
       problem:
-        "A neighbourhood produce store needed reliable mobile ordering, bilingual product names, and simple shop status controls without marketplace commissions.",
+        "Standard dependency bots bump version numbers without updating broken call sites, leaving engineers to hunt down failing builds manually.",
       whatIBuilt: [
-        "Admin-side translation workflow with Tamil name support for local shoppers.",
-        "Image source picker allowing the store owner to manage produce listings directly.",
-        "Running cart subtotal with minimum order enforcement before checkout.",
-        "Order placement reliability fixes and OTP verification flow.",
-        "Shop on-leave banner system to pause expectations when the store closes.",
+        "Upstream npm and PyPI registry watcher paired with changelog breaking-change extraction.",
+        "Tree-sitter AST scanner isolating exact affected call sites without regex guesswork.",
+        "Minimal LLM patch synthesizer with fail-closed ephemeral GitHub Actions sandbox verification.",
+        "PostgreSQL SKIP LOCKED job queue and human-reviewed pull requests that never auto-merge.",
+        "Interactive Three.js 3D Repo Atlas visualizing import cables and blast radius.",
       ],
       result:
-        "Deployed live at pprfruitsandvegetables.shop with Drizzle ORM and Neon PostgreSQL backing daily store orders.",
-    },
-  },
-  {
-    slug: "pandian-store",
-    title: "Pandian Store",
-    kind: "Client project",
-    blurb:
-      "A two-sided grocery platform with bilingual English and Tamil search, guest checkout, wholesale costing and owner order slips.",
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
-    desktopImage: "/images/projects/pandian-desktop.png",
-    mobileImage: "/images/projects/pandian-mobile.png",
-    imageAlt: "Pandian Store live grocery storefront showing categories and bilingual search",
-    liveUrl: "https://pandianstore.vercel.app",
-    githubUrl: "https://github.com/Kesavaraja67/grocerry-store",
-    hasCaseStudy: true,
-    caseStudy: {
-      summary:
-        "A two-sided web platform built for Pandian Store, pairing a bilingual neighbourhood grocery storefront with a protected owner operations portal.",
-      problem:
-        "Local grocery owners need fast customer ordering alongside wholesale purchase tracking, without ever exposing supplier rates or profit margins.",
-      whatIBuilt: [
-        "Bilingual English and Tamil catalog search with persistent cart and guest checkout.",
-        "Owner portal for wholesale purchase recording, unit conversions and weighted average costing.",
-        "Strict public DTO boundary separating storefront models from admin cost records.",
-        "Deterministic decimal money arithmetic and printable A5 customer order slips.",
-        "One-click Privacy Mode in the admin header to mask wholesale figures at the counter.",
-      ],
-      result:
-        "Deployed live on Vercel with PostgreSQL persistence, Auth.js owner guards and automated privacy boundary checks.",
+        "Verified by 294 passing automated tests across the API and CLI packages, deployed with FastAPI and Next.js.",
     },
   },
   {
@@ -109,32 +80,32 @@ export const projects: ProjectItem[] = [
     },
   },
   {
-    slug: "telex",
-    title: "Telex",
-    kind: "Product",
+    slug: "ppr",
+    title: "PPR Fruits & Vegetables",
+    kind: "Client project",
     blurb:
-      "Finds breaking dependency changes, patches the exact call sites and opens human-reviewed pull requests. Never auto-merges. 294 passing tests.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "Three.js"],
-    desktopImage: "/images/projects/telex-desktop.png",
-    mobileImage: "/images/projects/telex-mobile.png",
-    imageAlt: "Telex live web interface displaying autonomous dependency healing overview",
-    liveUrl: "https://telex-web.vercel.app",
-    githubUrl: "https://github.com/Kesavaraja67/telex",
+      "A live ordering app for a local fruit and vegetable store, with minimum-order subtotal, admin translation and an on-leave banner.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "PWA"],
+    desktopImage: "/images/projects/ppr-desktop.png",
+    mobileImage: "/images/projects/ppr-mobile.png",
+    imageAlt: "PPR Fruits and Vegetables live storefront showing produce catalog and cart",
+    liveUrl: "https://www.pprfruitsandvegetables.shop",
+    githubUrl: "https://github.com/Kesavaraja67/ppr",
     hasCaseStudy: true,
     caseStudy: {
       summary:
-        "A self-healing dependency bot and interactive 3D repository atlas that detects breaking package releases and verifies minimal patches in CI sandboxes.",
+        "A production e-commerce progressive web app built for PPR Fruits & Vegetables, a local produce store in Coimbatore, Tamil Nadu.",
       problem:
-        "Standard dependency bots bump version numbers without updating broken call sites, leaving engineers to hunt down failing builds manually.",
+        "A neighbourhood produce store needed reliable mobile ordering, bilingual product names, and simple shop status controls without marketplace commissions.",
       whatIBuilt: [
-        "Upstream npm and PyPI registry watcher paired with changelog breaking-change extraction.",
-        "Tree-sitter AST scanner isolating exact affected call sites without regex guesswork.",
-        "Minimal LLM patch synthesizer with fail-closed ephemeral GitHub Actions sandbox verification.",
-        "PostgreSQL SKIP LOCKED job queue and human-reviewed pull requests that never auto-merge.",
-        "Interactive Three.js 3D Repo Atlas visualizing import cables and blast radius.",
+        "Admin-side translation workflow with Tamil name support for local shoppers.",
+        "Image source picker allowing the store owner to manage produce listings directly.",
+        "Running cart subtotal with minimum order enforcement before checkout.",
+        "Order placement reliability fixes and OTP verification flow.",
+        "Shop on-leave banner system to pause expectations when the store closes.",
       ],
       result:
-        "Verified by 294 passing automated tests across the API and CLI packages, deployed with FastAPI and Next.js.",
+        "Deployed live at pprfruitsandvegetables.shop with Drizzle ORM and Neon PostgreSQL backing daily store orders.",
     },
   },
   {

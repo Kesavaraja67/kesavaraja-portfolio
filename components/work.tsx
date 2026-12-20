@@ -95,8 +95,8 @@ export function Work() {
               Selected work
             </h2>
             <p className="mt-3 max-w-[44ch] text-base leading-relaxed text-[var(--muted)]">
-              Client stores shipped for real businesses first, followed by full-stack and backend
-              systems.
+              Full-stack products, AI developer tooling, and a live client storefront built end to
+              end.
             </p>
           </div>
 

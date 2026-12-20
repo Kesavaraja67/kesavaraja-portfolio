@@ -7,14 +7,7 @@ const BREAKPOINTS = [
   { name: "390", width: 390, height: 844 },
 ] as const;
 
-const INTERNAL_ROUTES = [
-  "/",
-  "/work/ppr",
-  "/work/pandian-store",
-  "/work/75-club",
-  "/work/telex",
-  "/resume",
-];
+const INTERNAL_ROUTES = ["/", "/work/telex", "/work/75-club", "/work/ppr", "/resume"];
 
 test.describe("Portfolio QA suite", () => {
   for (const colorScheme of ["light", "dark"] as const) {

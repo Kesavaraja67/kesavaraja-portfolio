@@ -8,7 +8,7 @@ import { siteConfig } from "@/content/site";
 import { projects } from "@/content/projects";
 import { ActionButton } from "@/components/ui/action-button";
 
-const heroShowcase = projects.slice(0, 4);
+const heroShowcase = projects.filter((item) => item.liveUrl);
 
 export function Hero() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -76,7 +76,7 @@ export function Hero() {
               <div
                 role="tablist"
                 aria-label="Preview live projects"
-                className="mt-2 grid grid-cols-4 gap-1.5 px-1 pb-1"
+                className="mt-2 grid grid-cols-3 gap-1.5 px-1 pb-1"
               >
                 {heroShowcase.map((item, idx) => {
                   const selected = idx === activeIdx;
