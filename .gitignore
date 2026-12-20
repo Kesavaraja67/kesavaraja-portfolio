@@ -10,7 +10,15 @@ build/
 
 # Environment
 .env
-.env*.local
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Local read-only skill packs (do not push)
+skills/
+tools/
 
 # Reference screenshots (must not be committed)
 reference/screens/
@@ -19,6 +27,10 @@ reference/screens/
 playwright-report/
 test-results/
 blob-report/
+
+# Logs
+*.log
+npm-debug.log*
 
 # OS & editor
 .DS_Store
